@@ -359,7 +359,7 @@ if(sim){const r=document.getElementById('simR'),mL=document.getElementById('simM
    c.querySelector('.bar i').style.width=pct+'%';c.querySelector('.st').textContent=cur[2];c.querySelector('.ds').textContent=cur[3];});};
  r.addEventListener('input',()=>{stop=true;draw(+r.value);});draw(0);
  let stop=false,played=false;
- new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!played){played=true;o.disconnect();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let m=0;const t=setInterval(()=>{if(stop||m>=12){clearInterval(t);return;}m++;r.value=m;draw(m);},450);}}),{threshold:.5}).observe(sim);}
+ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!played){played=true;o.disconnect();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let m=0;const t=setInterval(()=>{if(stop||m>=12){clearInterval(t);return;}m++;r.value=m;draw(m);},1500);}}),{threshold:.5}).observe(sim);}
 document.documentElement.classList.add('js');
 const rv=[...document.querySelectorAll('main>section:not(.hero) .wrap')];rv.forEach(e=>e.classList.add('rv'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.06,rootMargin:'0px 0px -40px 0px'});rv.forEach(e=>io.observe(e));
